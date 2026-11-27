@@ -1,0 +1,33 @@
+#!/usr/bin/env frame
+# engine_off.frame
+# Назначение: выключение двигателя автомобиля по номеру
+# Использование:
+#   ./engine_off.frame <номер_ТС>
+#   daemon_start /path/to/engine_off.frame <номер_ТС>
+# Пример:
+#   ./engine_off.frame ABC123
+# Требования:
+#   - Ранг R2+ (команда vehicle_engine имеет тир R2)
+#   - Активное подключение к целевому ТС или доступ к нему
+#   - Предмет netrunner_chip (для нетраннера)
+# Примечание:
+#   Кулдаун vehicle_engine — 10 сек (на R2 с множителем 2x — дольше)
+#   Скрипт не выполняет взлом, а отправляет команду управления
+#   Если ТС не в зоне доступа/подключения — команда может не сработать
+
+PLATE=$1
+
+if [ -z "$PLATE" ]; then
+  echo "Ошибка: не указан номер автомобиля"
+  echo "Использование: engine_off.frame <номер_ТС>"
+  echo "Пример: engine_off.frame ABC123"
+  exit 1
+fi
+
+echo "[engine_off] Цель: $PLATE"
+echo "[engine_off] Отправка команды выключения двигателя..."
+
+vehicle_engine $PLATE off
+
+echo "[engine_off] Команда отправлена для $PLATE"
+echo "[engine_off] Готово"
